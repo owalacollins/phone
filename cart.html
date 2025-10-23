@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veritas | Cart & Checkout</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff;
+      --muted:#777;
+      --accent:#b68a3a;
+      --dark:#0f1115;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--dark);line-height:1.6}
+
+    header{position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #eee;z-index:20;}
+    .nav{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:16px 24px;}
+    .logo{font-family:'Playfair Display';font-size:22px;font-weight:700}
+    .cart-icon{position:relative;cursor:pointer}
+    .cart-icon svg{width:28px;height:28px;}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+
+    main{max-width:1200px;margin:0 auto;padding:40px 24px;}
+    h1{font-family:'Playfair Display';font-size:clamp(28px,4vw,44px);text-align:center;margin-bottom:40px}
+
+    .cart-items{border:1px solid #eee;border-radius:var(--radius);padding:24px;margin-bottom:40px;}
+    .cart-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+    .cart-item img{width:80px;height:80px;object-fit:cover;border-radius:8px;}
+    .cart-item-details{flex:1;margin-left:16px;}
+    .cart-item-details h4{margin:0 0 4px;font-size:18px;}
+    .cart-item-details p{margin:0;color:var(--muted);font-size:14px;}
+    .price{font-weight:700;color:var(--accent)}
+
+    .form-section{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+    form{display:flex;flex-direction:column;gap:16px;}
+    label{font-weight:600;}
+    input,select,textarea{padding:12px;border:1px solid #ccc;border-radius:8px;font-family:inherit;font-size:15px;width:100%;}
+    textarea{resize:vertical;min-height:80px;}
+    .checkout-btn{background:var(--accent);border:none;color:#fff;padding:16px 24px;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer;transition:opacity .3s;width:100%;}
+    .checkout-btn:hover{opacity:.85}
+
+    footer{text-align:center;padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid #eee;margin-top:60px}
+    @media(max-width:900px){.form-section{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Veritas</div>
+      <div class="cart-icon" id="cart-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.293 2.293a1 1 0 00.707 1.707H19m0 0a2 2 0 110 4 2 2 0 010-4zm-11 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <div class="cart-count" id="cart-count">1</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Your Cart</h1>
+
+    <div class="cart-items">
+      <div class="cart-item">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=400&auto=format&fit=crop" alt="Veritas One" />
+        <div class="cart-item-details">
+          <h4>Veritas One</h4>
+          <p>Luxury smartphone</p>
+        </div>
+        <div class="price">KES 120,000</div>
+        <div class="price"> Delete</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <form id="address-form">
+        <h2>Shipping Address</h2>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label for="address">Street Address</label>
+        <textarea id="address" required></textarea>
+
+        <label for="city">City</label>
+        <input type="text" id="city" required>
+
+        <label for="zip">Postal Code</label>
+        <input type="text" id="zip" required>
+      </form>
+
+      <form id="payment-form">
+        <h2>Payment Method</h2>
+        <label for="method">Select Payment Method</label>
+        <select id="method" required>
+          <option value="">-- Select --</option>
+          <option value="mpesa">M-Pesa</option>
+          <option value="card">Credit / Debit Card</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+
+        <label for="notes">Order Notes (optional)</label>
+        <textarea id="notes" placeholder="Any special instructions?"></textarea>
+
+        <div class="price" style="margin-top:20px">Total: KES 120,000</div>
+        <button type="submit" class="checkout-btn" id="checkout-btn">Checkout</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Veritas. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('checkout-btn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const name=document.getElementById('name').value;
+      if(!name){alert('Please fill in your address details.');return;}
+      alert('Thank you '+name+'! Your order has been placed successfully.');
+    });
+  </script>
+</body>
+</html>

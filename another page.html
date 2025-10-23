@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Apex Collection | Experience the Art of Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* =======================================================
+        1. GLOBAL STYLES & TYPOGRAPHY
+        ======================================================= */
+        :root {
+            --color-white: #ffffff;
+            --color-charcoal: #1f1f1f;
+            --color-neutral: #f4f4f4;
+            --color-gold: #C5B358; /* Gold Highlight */
+            --color-blue: #007FFF; /* Electric Blue Highlight (Using Gold for primary CTA) */
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-charcoal);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll from slide-in animations */
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--color-charcoal);
+            line-height: 1.1;
+        }
+
+        h1 { font-size: 4rem; }
+        h2 { font-size: 2.8rem; margin-bottom: 20px; }
+        h3 { font-size: 1.8rem; }
+        
+        section {
+            padding: 120px 0;
+            opacity: 0; /* Base state for fade-in animation */
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--color-gold);
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-charcoal);
+            color: var(--color-gold);
+            box-shadow: 0 0 15px rgba(197, 179, 88, 0.6);
+        }
+
+        /* =======================================================
+        2. HEADER & NAVIGATION
+        ======================================================= */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--color-neutral); /* Placeholder for motion loop/image */
+            background-size: cover;
+            background-position: center;
+            padding-bottom: 100px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--color-charcoal);
+        }
+
+        .nav-links a {
+            margin-left: 40px;
+            text-decoration: none;
+            color: var(--color-charcoal);
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--color-gold); }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-out 0.5s forwards;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-out 0.7s forwards;
+        }
+        
+        .hero-content .cta-button {
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.9s forwards;
+        }
+        
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+
+        /* =======================================================
+        3. ABOUT US SECTION
+        ======================================================= */
+        .about-content {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text { flex: 1; }
+        .about-image { flex: 1; }
+        .about-image img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            height: 500px;
+        }
+        .about-text p { margin-bottom: 20px; }
+
+        /* =======================================================
+        4. PRODUCT GALLERY (HORIZONTAL SCROLL)
+        ======================================================= */
+        .product-gallery {
+            padding: 80px 0;
+            background-color: var(--color-neutral);
+        }
+
+        .gallery-wrapper {
+            display: flex;
+            overflow-x: scroll;
+            padding: 30px 0;
+            gap: 40px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .gallery-wrapper::-webkit-scrollbar { display: none; } /* Hide scrollbar for aesthetics */
+
+        .product-card {
+            min-width: 300px;
+            scroll-snap-align: start;
+            background: var(--color-white);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            transform: translateY(0);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        .product-card h4 { font-weight: 600; margin-bottom: 5px; }
+        .product-card p { font-size: 0.9rem; color: #666; }
+
+        .gallery-cta { text-align: center; margin-top: 40px; }
+
+        /* Scroll Animation for Gallery Cards (JS controlled) */
+        .product-card.hidden { opacity: 0; transform: translateX(50px); }
+        .product-card.slide-in { opacity: 1; transform: translateX(0); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+
+        /* =======================================================
+        5. BANNERS SECTION
+        ======================================================= */
+        .banners-section {
+            display: flex;
+            gap: 20px;
+            padding: 0 40px; /* Adjust padding to make banners full-width relative to screen */
+        }
+        
+        .banner {
+            flex: 1;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            background-size: cover;
+            background-position: center;
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner h3 {
+            color: var(--color-white);
+            font-size: 2.5rem;
+            z-index: 2;
+        }
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        /* Placeholder Backgrounds for Parallax Effect */
+        .banner-1 { background-image: url('placeholder-limited-edition.jpg'); }
+        .banner-2 { background-image: url('placeholder-technology.jpg'); }
+        
+        /* Parallax effect implementation using CSS (simulated with scroll) */
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 0;
+            transition: transform 0.2s linear;
+        }
+        .banner:hover::before {
+            transform: translateY(-5%);
+        }
+
+        /* =======================================================
+        6. CATEGORIES SECTION
+        ======================================================= */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+        
+        .category-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+
+        .category-card:hover::after {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .category-text {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: var(--color-white);
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            z-index: 2;
+        }
+
+        /* =======================================================
+        7. TESTIMONIALS
+        ======================================================= */
+        .testimonials-grid {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            flex: 1;
+            padding: 30px;
+            border: 1px solid var(--color-neutral);
+            background: var(--color-white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transform: translateY(0);
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .client-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .quote::before {
+            content: "“";
+            font-size: 3rem;
+            color: var(--color-gold);
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        /* =======================================================
+        8. FOOTER
+        ======================================================= */
+        footer {
+            background-color: var(--color-charcoal);
+            color: var(--color-neutral);
+            padding: 80px 40px 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            min-width: 150px;
+            margin-bottom: 30px;
+        }
+        .footer-col h4 { color: var(--color-white); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul a {
+            color: var(--color-neutral);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+        .footer-col ul a:hover { color: var(--color-gold); }
+
+        .social-icons a {
+            color: var(--color-white);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover { color: var(--color-gold); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; text-align: center; }
+
+        /* =======================================================
+        9. MEDIA QUERIES (Mobile-First Optimization)
+        ======================================================= */
+        @media (max-width: 992px) {
+            .container { padding: 0 20px; }
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 80px 0; }
+            
+            nav { padding: 20px 20px; }
+            .nav-links { display: none; } /* Hide for simplicity in this single-file demo */
+            
+            .about-content { flex-direction: column; gap: 40px; }
+            .about-image img { height: 300px; }
+
+            .banners-section { flex-direction: column; padding: 0 20px; }
+
+            .categories-grid { grid-template-columns: 1fr; }
+            .category-card { height: 250px; }
+            
+            .testimonials-grid { flex-direction: column; }
+            .footer-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">APEX.</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#products">Products</a>
+                <a href="#categories">Categories</a>
+                <a href="#contact">Contact</a>
+                <a href="#" style="font-size:1.2rem;">🛒</a> </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="h1">Experience the Art of Technology.</h1>
+            <p>Precision engineering meets unparalleled design. The future of communication, redefined.</p>
+            <a href="#products" class="cta-button">Shop the Future</a>
+        </div>
+    </header>
+
+    <section id="about" class="visible"> <div class="container about-content">
+            <div class="about-text">
+                <h2>Engineered for the Exceptional.</h2>
+                <p>Our philosophy is rooted in sustainable luxury and relentless innovation. Each device is a testament to meticulous craftsmanship, ensuring it is not just a tool, but an extension of your own artistry.</p>
+                <p>We use aerospace-grade titanium and hand-polished sapphire glass, ensuring longevity and an aesthetic that transcends the ephemeral trends of technology. Discover the care in every curve.</p>
+                <a href="#" style="color:var(--color-charcoal); text-decoration: underline; transition: color 0.3s;" class="h4">Our Philosophy →</a>
+            </div>
+            <div class="about-image">
+                <img src="https://via.placeholder.com/600x500/F4F4F4/1F1F1F?text=Luxury+Craftsmanship+Shot" alt="Premium phone and setup">
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="product-gallery">
+        <div class="container">
+            <h2 style="text-align:center;">The Flagship Collection</h2>
+            <div class="gallery-wrapper">
+                <div class="product-card hidden">
+                    <img src="https://via.placeholder.com/300x350/ffffff/1f1f1f?text=Apex+Ultra+Black" alt="Apex Ultra Black">
+                    <h4>The Apex Ultra</h4>
+                    <p>Elegance in Motion.</p>
+                </div>
+                <div class="product-card hidden">
+                    <img src="https://via.placeholder.com/300x350/ffffff/1f1f1f?text=Apex+Titan+Silver" alt="Apex Titan Silver">
+                    <h4>The Apex Titan</h4>
+                    <p>Uncompromising Power.</p>
+                </div>
+                <div class="product-card hidden">
+                    <img src="https://via.placeholder.com/300x350/ffffff/1f1f1f?text=Apex+Aura+Gold" alt="Apex Aura Gold">
+                    <h4>The Apex Aura</h4>
+                    <p>A Touch of Gold.</p>
+                </div>
+                <div class="product-card hidden">
+                    <img src="https://via.placeholder.com/300x350/ffffff/1f1f1f?text=Apex+Vision+Blue" alt="Apex Vision Blue">
+                    <h4>The Apex Vision</h4>
+                    <p>Clarity Redefined.</p>
+                </div>
+                <div class="product-card hidden">
+                    <img src="https://via.placeholder.com/300x350/ffffff/1f1f1f?text=Apex+Ultra+Black+2" alt="Apex Ultra Black 2">
+                    <h4>The Apex Ultra</h4>
+                    <p>Elegance in Motion.</p>
+                </div>
+                <div class="product-card hidden">
+                    <img src="https://via.placeholder.com/300x350/ffffff/1f1f1f?text=Apex+Titan+Silver+2" alt="Apex Titan Silver 2">
+                    <h4>The Apex Titan</h4>
+                    <p>Uncompromising Power.</p>
+                </div>
+            </div>
+            <div class="gallery-cta">
+                <a href="#" class="cta-button" style="background-color:transparent; color:var(--color-charcoal);">View More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="banners-section" style="padding-top:0;">
+        <div class="banner banner-1">
+            <div class="banner-overlay"></div>
+            <h3>The 18K Edition.<br>Exclusivity, Defined.</h3>
+        </div>
+        <div class="banner banner-2">
+            <div class="banner-overlay"></div>
+            <h3>The New Display.<br>Beyond Retina.</h3>
+        </div>
+    </section>
+
+    <section id="categories">
+        <div class="container">
+            <h2 style="text-align:center;">Curated Selection</h2>
+            <div class="categories-grid">
+                <a href="#" class="category-card" style="background-image:url('https://via.placeholder.com/400x350/333333/ffffff?text=Flagship');">
+                    <span class="category-text">Flagship</span>
+                </a>
+                <a href="#" class="category-card" style="background-image:url('https://via.placeholder.com/400x350/222222/ffffff?text=Accessories');">
+                    <span class="category-text">Accessories</span>
+                </a>
+                <a href="#" class="category-card" style="background-image:url('https://via.placeholder.com/400x350/444444/ffffff?text=Smart+Devices');">
+                    <span class="category-text">Smart Devices</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2 style="text-align:center;">What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"The level of craftsmanship is unparalleled. It truly feels like a piece of art."</p>
+                    <div class="client-info">
+                        <img src="https://via.placeholder.com/60/C5B358/FFFFFF?text=J" alt="Client Image 1">
+                        <div>
+                            <strong>Julian E.</strong>
+                            <p style="font-size:0.9rem;">Verified Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"From the moment I unboxed it, I knew I was holding something special. The Apex is in a class of its own."</p>
+                    <div class="client-info">
+                        <img src="https://via.placeholder.com/60/007FFF/FFFFFF?text=A" alt="Client Image 2">
+                        <div>
+                            <strong>Amelia R.</strong>
+                            <p style="font-size:0.9rem;">CEO, Tech Innovate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"The elegance and performance are the perfect blend. The attention to detail is remarkable."</p>
+                    <div class="client-info">
+                        <img src="https://via.placeholder.com/60/1F1F1F/FFFFFF?text=T" alt="Client Image 3">
+                        <div>
+                            <strong>Thomas L.</strong>
+                            <p style="font-size:0.9rem;">Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="footer-col" style="min-width: 250px;">
+                <a href="#" class="logo" style="color:var(--color-white); font-size:1.8rem;">APEX.</a>
+                <p style="margin-top:10px; font-weight:300;">Precision, Artistry, Legacy.</p>
+                <div class="social-icons" style="margin-top:20px;">
+                    <a href="#">F</a> <a href="#">T</a>
+                    <a href="#">I</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Flagship</a></li>
+                    <li><a href="#">Limited Edition</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Apex Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- General Scroll Fade-In Animation (Intersection Observer) ---
+            const sections = document.querySelectorAll('section:not(.product-gallery)');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 /* Trigger when 10% of the section is visible */
+            });
+
+            sections.forEach(section => {
+                // Keep the hero section visible by default
+                if (section.id !== 'about') {
+                     section.classList.remove('visible');
+                }
+                observer.observe(section);
+            });
+            
+            // --- Product Gallery Slide-In Animation ---
+            const productCards = document.querySelectorAll('.product-card');
+            const galleryObserver = new IntersectionObserver(entries => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Apply slide-in class with a staggered delay
+                        setTimeout(() => {
+                            entry.target.classList.remove('hidden');
+                            entry.target.classList.add('slide-in');
+                            galleryObserver.unobserve(entry.target);
+                        }, index * 150); // Stagger delay by 150ms
+                    }
+                });
+            }, {
+                root: document.querySelector('.gallery-wrapper'),
+                rootMargin: '0px',
+                threshold: 0.5 /* Trigger when 50% of the card is visible in the scroll container */
+            });
+
+            productCards.forEach(card => {
+                card.classList.add('hidden'); // Ensure all are hidden initially
+                galleryObserver.observe(card);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

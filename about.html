@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veritas One | Product Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff;
+      --muted:#777;
+      --accent:#b68a3a;
+      --dark:#0f1115;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--dark);line-height:1.6}
+    header{position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #eee;z-index:20;}
+    .nav{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:16px 24px;}
+    .logo{font-family:'Playfair Display';font-size:22px;font-weight:700}
+    .cart-icon{position:relative;cursor:pointer}
+    .cart-icon svg{width:28px;height:28px;}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+
+    main{max-width:1200px;margin:0 auto;padding:40px 24px;}
+    .product-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+    .images{display:flex;flex-direction:column;gap:16px}
+    .main-img{width:100%;border-radius:var(--radius);object-fit:cover;box-shadow:0 10px 24px rgba(15,17,21,0.05)}
+    .thumbs{display:flex;gap:10px;}
+    .thumbs img{width:80px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;transition:opacity .3s}
+    .thumbs img:hover{opacity:0.7}
+
+    .details h1{font-family:'Playfair Display';font-size:clamp(26px,4vw,44px);margin-bottom:12px}
+    .price{color:var(--accent);font-size:22px;font-weight:700;margin-bottom:24px}
+    .desc{color:var(--muted);margin-bottom:30px;}
+    .specs{margin-bottom:30px;}
+    .specs h3{font-size:18px;margin-bottom:10px;font-weight:700}
+    .specs ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+    .specs li{padding:6px 0;border-bottom:1px solid #eee;}
+
+    .add-btn{background:var(--accent);border:none;color:#fff;padding:14px 24px;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer;transition:opacity .3s}
+    .add-btn:hover{opacity:.85}
+
+    footer{text-align:center;padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid #eee;margin-top:60px}
+
+    @media(max-width:900px){.product-wrapper{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Veritas</div>
+      <div class="cart-icon" id="cart-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.293 2.293a1 1 0 00.707 1.707H19m0 0a2 2 0 110 4 2 2 0 010-4zm-11 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+       <a href="cart.html"><div class="cart-count" id="cart-count">0</div></a> 
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="product-wrapper">
+      <div class="images">
+        <img src="images/pic.jpg" class="main-img" id="main-img" alt="Veritas One">
+        <div class="thumbs">
+          <img src="images/pic.jpg" alt="thumb1">
+          <img src="images/pic3.jpg" alt="thumb1">
+          <img src="images/pic4.jpg" alt="thumb1">
+        </div>
+      </div>
+      <div class="details">
+        <h1>Veritas One</h1>
+        <div class="price">KES 120,000</div>
+        <p class="desc">The Veritas One redefines luxury and performance. Crafted with aerospace-grade aluminium and sapphire crystal, it offers unmatched durability and elegance. The 6.8-inch OLED display brings every detail to life, while the triple-lens AI camera ensures stunning photos in any lighting. Experience pure precision, speed, and craftsmanship.</p>
+
+        <div class="specs">
+          <h3>Specifications</h3>
+          <ul>
+            <li>Display: 6.8" 4K Ultra OLED</li>
+            <li>Processor: Hexa-Core A15 Bionic</li>
+            <li>Camera: 108MP + 48MP + 12MP AI Triple Lens</li>
+            <li>Storage: 512GB</li>
+            <li>Battery: 5000mAh, Fast Charging 65W</li>
+            <li>Build: Aerospace Aluminium, Sapphire Glass</li>
+            <li>OS: VeritasOS (Android 14 based)</li>
+            <li>Warranty: 2 Years Premium Coverage</li>
+          </ul>
+        </div>
+
+        <button class="add-btn" id="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Veritas. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const cartCountEl = document.getElementById('cart-count');
+    let cartCount = 0;
+    document.getElementById('add-to-cart').addEventListener('click',()=>{
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      cartCountEl.classList.add('bump');
+      setTimeout(()=>cartCountEl.classList.remove('bump'),300);
+      alert('Veritas One added to cart!');
+    });
+
+    document.querySelectorAll('.thumbs img').forEach(img=>{
+      img.addEventListener('click',()=>{
+        document.getElementById('main-img').src = img.src.replace('w=200','w=1200');
+      });
+    });
+
+    const style=document.createElement('style');
+    style.textContent=`.bump{transform:scale(1.2);transition:transform .3s}`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
